@@ -1,0 +1,135 @@
+{
+ "type": "flowchart",
+ "title": "Month-end class confirmation and teacher shares",
+ "legend": false,
+ "groups": [
+  {
+   "id": "s",
+   "label": "System"
+  },
+  {
+   "id": "t",
+   "label": "Teacher"
+  },
+  {
+   "id": "a",
+   "label": "Admin"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "b",
+   "label": "Build class list",
+   "col": 0,
+   "row": 0,
+   "sub": "per teacher",
+   "group": "s"
+  },
+  {
+   "id": "c",
+   "label": "Confirm classes",
+   "col": 1,
+   "row": 0,
+   "sub": "taken / not taken",
+   "group": "t"
+  },
+  {
+   "id": "d",
+   "label": "Any mismatch?",
+   "col": 2,
+   "row": 0,
+   "shape": "decision",
+   "group": "a"
+  },
+  {
+   "id": "fx",
+   "label": "Correct class",
+   "col": 3,
+   "row": 0,
+   "sub": "reason saved",
+   "group": "a"
+  },
+  {
+   "id": "k",
+   "label": "Run calculation",
+   "col": 2,
+   "row": 1,
+   "focal": true,
+   "group": "a"
+  },
+  {
+   "id": "sh",
+   "label": "Share less cash held",
+   "col": 0,
+   "row": 1,
+   "sub": "per teacher",
+   "group": "s"
+  },
+  {
+   "id": "rv",
+   "label": "Lock month",
+   "col": 2,
+   "row": 2,
+   "group": "a"
+  },
+  {
+   "id": "py",
+   "label": "Record payout",
+   "col": 3,
+   "row": 2,
+   "shape": "terminal",
+   "group": "a"
+  }
+ ],
+ "edges": [
+  [
+   "b",
+   "c",
+   "push",
+   "primary"
+  ],
+  [
+   "c",
+   "d",
+   "",
+   "primary"
+  ],
+  [
+   "d",
+   "fx",
+   "yes"
+  ],
+  [
+   "fx",
+   "k"
+  ],
+  [
+   "d",
+   "k",
+   "no",
+   "primary"
+  ],
+  [
+   "k",
+   "sh",
+   "",
+   "primary"
+  ],
+  [
+   "sh",
+   "rv",
+   "review",
+   "primary"
+  ],
+  [
+   "rv",
+   "py",
+   "",
+   "primary"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

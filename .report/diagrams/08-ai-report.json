@@ -1,0 +1,93 @@
+{
+ "type": "flowchart",
+ "title": "Monthly parent report",
+ "legend": false,
+ "dir": "LR",
+ "nodes": [
+  {
+   "id": "g",
+   "label": "Gather month",
+   "col": 0,
+   "row": 0,
+   "sub": "remarks, attendance, log",
+   "shape": "terminal"
+  },
+  {
+   "id": "x",
+   "label": "Remove identifiers",
+   "col": 1,
+   "row": 0,
+   "sub": "first name only"
+  },
+  {
+   "id": "a",
+   "label": "Claude drafts",
+   "col": 2,
+   "row": 0,
+   "sub": "no grades, no scores"
+  },
+  {
+   "id": "t",
+   "label": "Teacher approves?",
+   "col": 3,
+   "row": 0,
+   "shape": "decision"
+  },
+  {
+   "id": "e",
+   "label": "Edit text",
+   "col": 3,
+   "row": 1,
+   "kind": "muted"
+  },
+  {
+   "id": "p",
+   "label": "Parent reads it",
+   "col": 4,
+   "row": 0,
+   "sub": "push + WhatsApp",
+   "shape": "terminal",
+   "focal": true
+  }
+ ],
+ "edges": [
+  [
+   "g",
+   "x",
+   "",
+   "primary"
+  ],
+  [
+   "x",
+   "a",
+   "",
+   "primary"
+  ],
+  [
+   "a",
+   "t",
+   "",
+   "primary"
+  ],
+  [
+   "t",
+   "e",
+   "no"
+  ],
+  [
+   "e",
+   "p",
+   "approve"
+  ],
+  [
+   "t",
+   "p",
+   "yes",
+   "primary"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

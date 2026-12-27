@@ -1,0 +1,117 @@
+{
+ "type": "flowchart",
+ "title": "After every class",
+ "legend": false,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Class ends",
+   "col": 1,
+   "row": 0,
+   "shape": "terminal"
+  },
+  {
+   "id": "w",
+   "label": "Wait 30 minutes",
+   "col": 1,
+   "row": 1
+  },
+  {
+   "id": "d",
+   "label": "Anything missing?",
+   "col": 1,
+   "row": 2,
+   "shape": "decision"
+  },
+  {
+   "id": "p",
+   "label": "Push to teacher",
+   "col": 2,
+   "row": 2,
+   "sub": "names what is missing"
+  },
+  {
+   "id": "d2",
+   "label": "Missing after 2 hours?",
+   "col": 2,
+   "row": 3,
+   "shape": "decision"
+  },
+  {
+   "id": "p2",
+   "label": "Second push",
+   "col": 2,
+   "row": 4
+  },
+  {
+   "id": "esc",
+   "label": "Flag to admin",
+   "col": 2,
+   "row": 5,
+   "sub": "next morning",
+   "kind": "muted"
+  },
+  {
+   "id": "ok",
+   "label": "Class complete",
+   "col": 1,
+   "row": 6,
+   "sub": "parents see log + homework",
+   "shape": "terminal",
+   "focal": true
+  }
+ ],
+ "edges": [
+  [
+   "s",
+   "w",
+   "",
+   "primary"
+  ],
+  [
+   "w",
+   "d",
+   "",
+   "primary"
+  ],
+  [
+   "d",
+   "ok",
+   "no",
+   "primary"
+  ],
+  [
+   "d",
+   "p",
+   "yes"
+  ],
+  [
+   "p",
+   "d2"
+  ],
+  [
+   "d2",
+   "ok",
+   "no"
+  ],
+  [
+   "d2",
+   "p2",
+   "yes"
+  ],
+  [
+   "p2",
+   "esc",
+   "if ignored"
+  ],
+  [
+   "esc",
+   "ok",
+   "once filled"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

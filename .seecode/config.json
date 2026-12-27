@@ -1,0 +1,9 @@
+{
+  "skin": "light",
+  "motion": "none",
+  "exportFormats": ["html", "svg"],
+  "size": "auto",
+  "outputDir": ".report/diagrams",
+  "profile": null,
+  "watermark": false
+}

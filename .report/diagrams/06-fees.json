@@ -1,0 +1,180 @@
+{
+ "type": "flowchart",
+ "title": "Monthly fee, from invoice to ledger",
+ "legend": false,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Invoice created",
+   "col": 1,
+   "row": 0,
+   "sub": "5 days before month",
+   "shape": "terminal"
+  },
+  {
+   "id": "r",
+   "label": "Send reminder",
+   "col": 1,
+   "row": 1,
+   "sub": "push + WhatsApp"
+  },
+  {
+   "id": "h",
+   "label": "Paid yet?",
+   "col": 1,
+   "row": 2,
+   "shape": "decision"
+  },
+  {
+   "id": "du",
+   "label": "Past due date?",
+   "col": 2,
+   "row": 2,
+   "shape": "decision"
+  },
+  {
+   "id": "f",
+   "label": "Add ₹200 fine",
+   "col": 3,
+   "row": 2,
+   "sub": "once, admin can waive",
+   "kind": "muted"
+  },
+  {
+   "id": "l",
+   "label": "Wait",
+   "col": 2,
+   "row": 1,
+   "sub": "due date, then 3 days",
+   "kind": "muted"
+  },
+  {
+   "id": "m",
+   "label": "Which method?",
+   "col": 1,
+   "row": 3,
+   "shape": "decision"
+  },
+  {
+   "id": "on",
+   "label": "Razorpay",
+   "col": 0,
+   "row": 4,
+   "sub": "webhook verified"
+  },
+  {
+   "id": "ca",
+   "label": "Cash to teacher",
+   "col": 1,
+   "row": 4,
+   "sub": "teacher records it"
+  },
+  {
+   "id": "tr",
+   "label": "Bank transfer",
+   "col": 2,
+   "row": 4,
+   "sub": "admin records it"
+  },
+  {
+   "id": "pd",
+   "label": "Mark paid",
+   "col": 1,
+   "row": 5,
+   "sub": "receipt to parent"
+  },
+  {
+   "id": "lg",
+   "label": "Ledger entry",
+   "col": 1,
+   "row": 6,
+   "sub": "admin only",
+   "shape": "terminal",
+   "focal": true
+  }
+ ],
+ "edges": [
+  [
+   "s",
+   "r",
+   "",
+   "primary"
+  ],
+  [
+   "r",
+   "h",
+   "",
+   "primary"
+  ],
+  [
+   "h",
+   "du",
+   "no"
+  ],
+  [
+   "du",
+   "l",
+   "no"
+  ],
+  [
+   "du",
+   "f",
+   "yes"
+  ],
+  [
+   "f",
+   "l"
+  ],
+  [
+   "l",
+   "r",
+   "repeat"
+  ],
+  [
+   "h",
+   "m",
+   "yes",
+   "primary"
+  ],
+  [
+   "m",
+   "on",
+   "online"
+  ],
+  [
+   "m",
+   "ca",
+   "cash",
+   "primary"
+  ],
+  [
+   "m",
+   "tr",
+   "direct"
+  ],
+  [
+   "on",
+   "pd"
+  ],
+  [
+   "ca",
+   "pd",
+   "",
+   "primary"
+  ],
+  [
+   "tr",
+   "pd"
+  ],
+  [
+   "pd",
+   "lg",
+   "",
+   "primary"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

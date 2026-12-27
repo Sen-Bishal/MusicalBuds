@@ -1,0 +1,244 @@
+{
+ "type": "db-schema",
+ "title": "Money",
+ "nodes": [
+  {
+   "id": "invoices",
+   "label": "invoices",
+   "row": 0,
+   "col": 0,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "enrolment_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "month",
+     "date"
+    ],
+    [
+     "amount_paise",
+     "int"
+    ],
+    [
+     "fine_paise",
+     "int"
+    ],
+    [
+     "due_on",
+     "date"
+    ],
+    [
+     "status",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "payments",
+   "label": "payments",
+   "row": 0,
+   "col": 1,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "invoice_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "method",
+     "text"
+    ],
+    [
+     "gateway_id",
+     "text",
+     "UQ"
+    ],
+    [
+     "collected_by",
+     "uuid",
+     "FK"
+    ],
+    [
+     "amount_paise",
+     "int"
+    ]
+   ]
+  },
+  {
+   "id": "ledger_entries",
+   "label": "ledger_entries",
+   "row": 0,
+   "col": 2,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "payment_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "payout_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "kind",
+     "text"
+    ],
+    [
+     "amount_paise",
+     "int"
+    ]
+   ],
+   "focal": true
+  },
+  {
+   "id": "share_rules",
+   "label": "share_rules",
+   "row": 1,
+   "col": 0,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "teacher_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "class_type",
+     "text"
+    ],
+    [
+     "hourly_paise",
+     "int"
+    ],
+    [
+     "valid_from",
+     "date"
+    ]
+   ]
+  },
+  {
+   "id": "payout_lines",
+   "label": "payout_lines",
+   "row": 1,
+   "col": 1,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "payout_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "rule_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "session_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "amount_paise",
+     "int"
+    ]
+   ]
+  },
+  {
+   "id": "payouts",
+   "label": "payouts",
+   "row": 1,
+   "col": 2,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "teacher_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "month",
+     "date"
+    ],
+    [
+     "share_paise",
+     "int"
+    ],
+    [
+     "cash_held_paise",
+     "int"
+    ],
+    [
+     "locked_at",
+     "timestamptz"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "payments.invoice_id",
+   "invoices.id",
+   "",
+   "many-one"
+  ],
+  [
+   "ledger_entries.payment_id",
+   "payments.id",
+   "",
+   "many-one"
+  ],
+  [
+   "payout_lines.rule_id",
+   "share_rules.id",
+   "",
+   "many-one"
+  ],
+  [
+   "payout_lines.payout_id",
+   "payouts.id",
+   "",
+   "many-one"
+  ],
+  [
+   "ledger_entries.payout_id",
+   "payouts.id",
+   "",
+   "many-one"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

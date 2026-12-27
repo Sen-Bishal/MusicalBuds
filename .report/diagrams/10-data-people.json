@@ -1,0 +1,304 @@
+{
+ "type": "db-schema",
+ "title": "People and classes",
+ "nodes": [
+  {
+   "id": "profiles",
+   "label": "profiles",
+   "row": 0,
+   "col": 0,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "role",
+     "text"
+    ],
+    [
+     "phone",
+     "text",
+     "UQ"
+    ],
+    [
+     "email",
+     "text",
+     "UQ"
+    ]
+   ]
+  },
+  {
+   "id": "students",
+   "label": "students",
+   "row": 0,
+   "col": 1,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "guardian_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "dob",
+     "date"
+    ],
+    [
+     "address",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "enrolments",
+   "label": "enrolments",
+   "row": 0,
+   "col": 2,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "student_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "batch_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "mode",
+     "text"
+    ],
+    [
+     "level",
+     "text"
+    ],
+    [
+     "status",
+     "text"
+    ]
+   ],
+   "focal": true
+  },
+  {
+   "id": "batches",
+   "label": "batches",
+   "row": 0,
+   "col": 3,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "teacher_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "center_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "track",
+     "text"
+    ],
+    [
+     "capacity",
+     "int"
+    ]
+   ]
+  },
+  {
+   "id": "change_requests",
+   "label": "change_requests",
+   "row": 0,
+   "col": 4,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "attendance_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "to_session_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "kind",
+     "text"
+    ],
+    [
+     "status",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "attendance",
+   "label": "attendance",
+   "row": 1,
+   "col": 1,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "enrolment_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "session_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "status",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "remarks",
+   "label": "remarks",
+   "row": 1,
+   "col": 0,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "attendance_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "teacher_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "body",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "sessions",
+   "label": "sessions",
+   "row": 1,
+   "col": 4,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "batch_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "teacher_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "starts_at",
+     "timestamptz"
+    ],
+    [
+     "duration_min",
+     "int"
+    ],
+    [
+     "class_flow",
+     "text"
+    ],
+    [
+     "teacher_confirmed",
+     "bool"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "students.guardian_id",
+   "profiles.id",
+   "",
+   "many-one"
+  ],
+  [
+   "enrolments.student_id",
+   "students.id",
+   "",
+   "many-one"
+  ],
+  [
+   "enrolments.batch_id",
+   "batches.id",
+   "",
+   "many-one"
+  ],
+  [
+   "sessions.batch_id",
+   "batches.id",
+   "",
+   "many-one"
+  ],
+  [
+   "attendance.session_id",
+   "sessions.id",
+   "",
+   "many-one"
+  ],
+  [
+   "attendance.enrolment_id",
+   "enrolments.id",
+   "",
+   "many-one"
+  ],
+  [
+   "remarks.attendance_id",
+   "attendance.id",
+   "",
+   "many-one"
+  ],
+  [
+   "change_requests.to_session_id",
+   "sessions.id",
+   "",
+   "many-one"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

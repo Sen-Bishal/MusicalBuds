@@ -1,0 +1,262 @@
+{
+ "type": "db-schema",
+ "title": "Learning and reports",
+ "nodes": [
+  {
+   "id": "courses",
+   "label": "courses",
+   "row": 0,
+   "col": 0,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "track",
+     "text"
+    ],
+    [
+     "awarding_body",
+     "text"
+    ],
+    [
+     "exam_level",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "modules",
+   "label": "modules",
+   "row": 0,
+   "col": 1,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "course_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "position",
+     "int"
+    ],
+    [
+     "title",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "lessons",
+   "label": "lessons",
+   "row": 0,
+   "col": 2,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "module_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "kind",
+     "text"
+    ],
+    [
+     "content_url",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "lesson_progress",
+   "label": "lesson_progress",
+   "row": 0,
+   "col": 3,
+   "fields": [
+    [
+     "lesson_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "enrolment_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "done_at",
+     "timestamptz"
+    ],
+    [
+     "marked_by",
+     "uuid",
+     "FK"
+    ]
+   ]
+  },
+  {
+   "id": "materials",
+   "label": "materials",
+   "row": 1,
+   "col": 0,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "teacher_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "kind",
+     "text"
+    ],
+    [
+     "file_path",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "assignments",
+   "label": "assignments",
+   "row": 1,
+   "col": 1,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "material_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "enrolment_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "note",
+     "text"
+    ],
+    [
+     "due_on",
+     "date"
+    ]
+   ]
+  },
+  {
+   "id": "enrolments",
+   "label": "enrolments",
+   "row": 1,
+   "col": 2,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "level",
+     "text"
+    ]
+   ],
+   "focal": true
+  },
+  {
+   "id": "monthly_reports",
+   "label": "monthly_reports",
+   "row": 1,
+   "col": 3,
+   "fields": [
+    [
+     "id",
+     "uuid",
+     "PK"
+    ],
+    [
+     "enrolment_id",
+     "uuid",
+     "FK"
+    ],
+    [
+     "month",
+     "date"
+    ],
+    [
+     "body",
+     "text"
+    ],
+    [
+     "status",
+     "text"
+    ],
+    [
+     "approved_by",
+     "uuid",
+     "FK"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "modules.course_id",
+   "courses.id",
+   "",
+   "many-one"
+  ],
+  [
+   "lessons.module_id",
+   "modules.id",
+   "",
+   "many-one"
+  ],
+  [
+   "lesson_progress.lesson_id",
+   "lessons.id",
+   "",
+   "many-one"
+  ],
+  [
+   "assignments.material_id",
+   "materials.id",
+   "",
+   "many-one"
+  ],
+  [
+   "assignments.enrolment_id",
+   "enrolments.id",
+   "",
+   "many-one"
+  ],
+  [
+   "monthly_reports.enrolment_id",
+   "enrolments.id",
+   "",
+   "many-one"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

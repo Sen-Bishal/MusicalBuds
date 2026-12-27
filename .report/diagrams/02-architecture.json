@@ -1,0 +1,142 @@
+{
+ "type": "architecture",
+ "title": "System architecture",
+ "dir": "LR",
+ "nodes": [
+  {
+   "id": "app",
+   "label": "React Native app",
+   "col": 0,
+   "row": 1,
+   "sub": "parent, teacher, admin",
+   "kind": "external",
+   "tag": "EXPO"
+  },
+  {
+   "id": "auth",
+   "label": "Sign-in",
+   "col": 0,
+   "row": 0,
+   "sub": "phone OTP",
+   "kind": "security"
+  },
+  {
+   "id": "fn",
+   "label": "Server functions",
+   "col": 1,
+   "row": 1,
+   "sub": "all money + approvals",
+   "focal": true
+  },
+  {
+   "id": "st",
+   "label": "File storage",
+   "col": 0,
+   "row": 2,
+   "sub": "recordings, sheets",
+   "kind": "store"
+  },
+  {
+   "id": "cron",
+   "label": "Scheduled jobs",
+   "col": 1,
+   "row": 0,
+   "sub": "nudges, month end"
+  },
+  {
+   "id": "db",
+   "label": "Postgres",
+   "col": 1,
+   "row": 2,
+   "sub": "access rules per role",
+   "kind": "store"
+  },
+  {
+   "id": "rz",
+   "label": "Razorpay",
+   "col": 2,
+   "row": 0,
+   "sub": "online fees",
+   "kind": "external"
+  },
+  {
+   "id": "wa",
+   "label": "WhatsApp API",
+   "col": 2,
+   "row": 1,
+   "sub": "templates",
+   "kind": "external"
+  },
+  {
+   "id": "push",
+   "label": "Expo Push",
+   "col": 2,
+   "row": 2,
+   "sub": "Android + iOS",
+   "kind": "external"
+  },
+  {
+   "id": "ai",
+   "label": "Claude API",
+   "col": 2,
+   "row": 3,
+   "sub": "monthly report",
+   "kind": "external"
+  }
+ ],
+ "edges": [
+  [
+   "app",
+   "auth",
+   "sign in"
+  ],
+  [
+   "app",
+   "fn",
+   "writes",
+   "primary"
+  ],
+  [
+   "app",
+   "db",
+   "reads"
+  ],
+  [
+   "app",
+   "st",
+   "signed URL"
+  ],
+  [
+   "fn",
+   "db",
+   "read / write",
+   "primary"
+  ],
+  [
+   "cron",
+   "fn",
+   "trigger",
+   "async"
+  ],
+  [
+   "fn",
+   "rz"
+  ],
+  [
+   "fn",
+   "wa"
+  ],
+  [
+   "fn",
+   "push"
+  ],
+  [
+   "fn",
+   "ai"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

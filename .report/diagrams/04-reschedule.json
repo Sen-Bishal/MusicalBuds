@@ -1,0 +1,174 @@
+{
+ "type": "flowchart",
+ "title": "Make-up and reschedule requests",
+ "legend": false,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Open a class",
+   "col": 1,
+   "row": 0,
+   "sub": "parent",
+   "shape": "terminal"
+  },
+  {
+   "id": "ty",
+   "label": "Group or solo?",
+   "col": 1,
+   "row": 1,
+   "shape": "decision"
+  },
+  {
+   "id": "mk",
+   "label": "Make-up request",
+   "col": 0,
+   "row": 2,
+   "sub": "another batch, same level"
+  },
+  {
+   "id": "rs",
+   "label": "Reschedule request",
+   "col": 2,
+   "row": 2,
+   "sub": "move this class"
+  },
+  {
+   "id": "fl",
+   "label": "Filter admin slots",
+   "col": 1,
+   "row": 3,
+   "sub": "center, teacher, time"
+  },
+  {
+   "id": "fr",
+   "label": "Allowed and free?",
+   "col": 1,
+   "row": 4,
+   "shape": "decision"
+  },
+  {
+   "id": "pk",
+   "label": "Pick another slot",
+   "col": 2,
+   "row": 4,
+   "sub": "reason shown",
+   "kind": "muted"
+  },
+  {
+   "id": "hold",
+   "label": "Hold the seat",
+   "col": 1,
+   "row": 5,
+   "sub": "status: pending"
+  },
+  {
+   "id": "ad",
+   "label": "Admin confirms?",
+   "col": 1,
+   "row": 6,
+   "shape": "decision"
+  },
+  {
+   "id": "rel",
+   "label": "Release seat",
+   "col": 0,
+   "row": 6,
+   "sub": "reason saved",
+   "kind": "muted"
+  },
+  {
+   "id": "up",
+   "label": "Update calendars",
+   "col": 1,
+   "row": 7,
+   "sub": "parent + teacher"
+  },
+  {
+   "id": "no",
+   "label": "Push + WhatsApp",
+   "col": 1,
+   "row": 8,
+   "shape": "terminal",
+   "focal": true
+  }
+ ],
+ "edges": [
+  [
+   "s",
+   "ty",
+   "",
+   "primary"
+  ],
+  [
+   "ty",
+   "mk",
+   "group"
+  ],
+  [
+   "ty",
+   "rs",
+   "solo"
+  ],
+  [
+   "mk",
+   "fl"
+  ],
+  [
+   "rs",
+   "fl"
+  ],
+  [
+   "fl",
+   "fr",
+   "",
+   "primary"
+  ],
+  [
+   "fr",
+   "pk",
+   "no"
+  ],
+  [
+   "pk",
+   "fl",
+   "retry"
+  ],
+  [
+   "fr",
+   "hold",
+   "yes",
+   "primary"
+  ],
+  [
+   "hold",
+   "ad",
+   "",
+   "primary"
+  ],
+  [
+   "ad",
+   "rel",
+   "no"
+  ],
+  [
+   "rel",
+   "no"
+  ],
+  [
+   "ad",
+   "up",
+   "yes",
+   "primary"
+  ],
+  [
+   "up",
+   "no",
+   "",
+   "primary"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

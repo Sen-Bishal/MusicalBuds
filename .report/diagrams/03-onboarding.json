@@ -1,0 +1,172 @@
+{
+ "type": "flowchart",
+ "title": "Onboarding a new student",
+ "legend": false,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Open app",
+   "col": 1,
+   "row": 0,
+   "shape": "terminal"
+  },
+  {
+   "id": "otp",
+   "label": "Verify phone",
+   "col": 1,
+   "row": 1,
+   "sub": "OTP"
+  },
+  {
+   "id": "kn",
+   "label": "Number known?",
+   "col": 1,
+   "row": 2,
+   "shape": "decision"
+  },
+  {
+   "id": "link",
+   "label": "My classes",
+   "col": 0,
+   "row": 2,
+   "sub": "existing family"
+  },
+  {
+   "id": "form",
+   "label": "Student form",
+   "col": 1,
+   "row": 3,
+   "sub": "details, consent, course"
+  },
+  {
+   "id": "ty",
+   "label": "Group or 1-on-1?",
+   "col": 1,
+   "row": 4,
+   "shape": "decision"
+  },
+  {
+   "id": "grp",
+   "label": "Center + batch",
+   "col": 0,
+   "row": 5,
+   "sub": "day, slot, seats left"
+  },
+  {
+   "id": "solo",
+   "label": "Home visit",
+   "col": 2,
+   "row": 5,
+   "sub": "address, preferred slots"
+  },
+  {
+   "id": "rev",
+   "label": "Admin approves?",
+   "col": 1,
+   "row": 6,
+   "shape": "decision"
+  },
+  {
+   "id": "alt",
+   "label": "Suggest another",
+   "col": 3,
+   "row": 6,
+   "sub": "or join waitlist"
+  },
+  {
+   "id": "cre",
+   "label": "Create enrolment",
+   "col": 1,
+   "row": 7,
+   "sub": "classes + first invoice"
+  },
+  {
+   "id": "act",
+   "label": "Pay, then active",
+   "col": 1,
+   "row": 8,
+   "shape": "terminal",
+   "focal": true
+  }
+ ],
+ "edges": [
+  [
+   "s",
+   "otp",
+   "",
+   "primary"
+  ],
+  [
+   "otp",
+   "kn",
+   "",
+   "primary"
+  ],
+  [
+   "kn",
+   "link",
+   "yes"
+  ],
+  [
+   "link",
+   "form",
+   "add a child"
+  ],
+  [
+   "kn",
+   "form",
+   "no",
+   "primary"
+  ],
+  [
+   "form",
+   "ty",
+   "",
+   "primary"
+  ],
+  [
+   "ty",
+   "grp",
+   "group"
+  ],
+  [
+   "ty",
+   "solo",
+   "1-on-1"
+  ],
+  [
+   "grp",
+   "rev"
+  ],
+  [
+   "solo",
+   "rev"
+  ],
+  [
+   "rev",
+   "alt",
+   "no"
+  ],
+  [
+   "alt",
+   "ty",
+   "choose again"
+  ],
+  [
+   "rev",
+   "cre",
+   "yes",
+   "primary"
+  ],
+  [
+   "cre",
+   "act",
+   "",
+   "primary"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

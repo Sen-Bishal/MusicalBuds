@@ -1,0 +1,186 @@
+{
+ "type": "flowchart",
+ "title": "A student from sign-up to month end",
+ "legend": false,
+ "groups": [
+  {
+   "id": "p",
+   "label": "Parent"
+  },
+  {
+   "id": "t",
+   "label": "Teacher"
+  },
+  {
+   "id": "a",
+   "label": "Admin"
+  },
+  {
+   "id": "s",
+   "label": "System"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "reg",
+   "label": "Register",
+   "col": 0,
+   "row": 0,
+   "sub": "in the app",
+   "shape": "terminal",
+   "group": "p"
+  },
+  {
+   "id": "app",
+   "label": "Approve",
+   "col": 2,
+   "row": 0,
+   "sub": "assign batch",
+   "group": "a"
+  },
+  {
+   "id": "gen",
+   "label": "Create month",
+   "col": 3,
+   "row": 0,
+   "sub": "4 classes + invoice",
+   "group": "s"
+  },
+  {
+   "id": "pay",
+   "label": "Pay fee",
+   "col": 0,
+   "row": 1,
+   "sub": "online or cash",
+   "group": "p"
+  },
+  {
+   "id": "teach",
+   "label": "Teach class",
+   "col": 1,
+   "row": 1,
+   "sub": "4 a month",
+   "group": "t"
+  },
+  {
+   "id": "log",
+   "label": "Log class",
+   "col": 1,
+   "row": 2,
+   "sub": "attendance, flow, fee",
+   "focal": true,
+   "group": "t"
+  },
+  {
+   "id": "nud",
+   "label": "Nudge",
+   "col": 3,
+   "row": 2,
+   "sub": "after 30 minutes",
+   "group": "s"
+  },
+  {
+   "id": "conf",
+   "label": "Confirm list",
+   "col": 1,
+   "row": 3,
+   "sub": "classes taken",
+   "group": "t"
+  },
+  {
+   "id": "calc",
+   "label": "Calculate shares",
+   "col": 2,
+   "row": 4,
+   "sub": "lock month",
+   "group": "a"
+  },
+  {
+   "id": "rep",
+   "label": "Draft AI report",
+   "col": 3,
+   "row": 4,
+   "sub": "from remarks",
+   "group": "s"
+  },
+  {
+   "id": "ok",
+   "label": "Approve report",
+   "col": 1,
+   "row": 5,
+   "group": "t"
+  },
+  {
+   "id": "read",
+   "label": "Read report",
+   "col": 0,
+   "row": 5,
+   "shape": "terminal",
+   "group": "p"
+  }
+ ],
+ "edges": [
+  [
+   "reg",
+   "app",
+   "",
+   "primary"
+  ],
+  [
+   "app",
+   "gen",
+   "",
+   "primary"
+  ],
+  [
+   "gen",
+   "teach",
+   "",
+   "primary"
+  ],
+  [
+   "gen",
+   "pay"
+  ],
+  [
+   "teach",
+   "log",
+   "",
+   "primary"
+  ],
+  [
+   "nud",
+   "log",
+   "if missing",
+   "async"
+  ],
+  [
+   "log",
+   "conf",
+   "month end",
+   "primary"
+  ],
+  [
+   "conf",
+   "calc",
+   "",
+   "primary"
+  ],
+  [
+   "conf",
+   "rep"
+  ],
+  [
+   "rep",
+   "ok"
+  ],
+  [
+   "ok",
+   "read"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}

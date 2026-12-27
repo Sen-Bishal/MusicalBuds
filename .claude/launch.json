@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "musical-buds-app",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\Development\\musical_buds\\mobile && set REACT_NATIVE_PACKAGER_HOSTNAME=192.168.31.81&& npx expo start --port 8081 --no-dev --minify"],
+      "port": 8081
+    }
+  ]
+}

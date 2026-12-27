@@ -1,0 +1,122 @@
+{
+ "type": "flowchart",
+ "title": "Beginner list and certified course",
+ "legend": false,
+ "nodes": [
+  {
+   "id": "s",
+   "label": "Enrolled in a track",
+   "col": 1,
+   "row": 0,
+   "sub": "4 instruments / vocals",
+   "shape": "terminal"
+  },
+  {
+   "id": "l",
+   "label": "Which level?",
+   "col": 1,
+   "row": 1,
+   "shape": "decision"
+  },
+  {
+   "id": "b1",
+   "label": "Songs + exercises",
+   "col": 0,
+   "row": 2,
+   "sub": "teacher uploads"
+  },
+  {
+   "id": "b2",
+   "label": "Assign homework",
+   "col": 0,
+   "row": 3,
+   "sub": "batch or student"
+  },
+  {
+   "id": "b3",
+   "label": "Parent view",
+   "col": 0,
+   "row": 4,
+   "sub": "homework + recordings",
+   "shape": "terminal",
+   "focal": true
+  },
+  {
+   "id": "i1",
+   "label": "Certified course",
+   "col": 2,
+   "row": 2,
+   "sub": "modules > lessons"
+  },
+  {
+   "id": "i2",
+   "label": "Teacher marks lesson done",
+   "col": 2,
+   "row": 3,
+   "sub": "parent sees progress"
+  },
+  {
+   "id": "i3",
+   "label": "All modules done?",
+   "col": 2,
+   "row": 4,
+   "shape": "decision"
+  },
+  {
+   "id": "i4",
+   "label": "Exam / certificate",
+   "col": 2,
+   "row": 5,
+   "shape": "terminal",
+   "focal": true
+  }
+ ],
+ "edges": [
+  [
+   "s",
+   "l",
+   "",
+   "primary"
+  ],
+  [
+   "l",
+   "b1",
+   "beginner"
+  ],
+  [
+   "b1",
+   "b2"
+  ],
+  [
+   "b2",
+   "b3"
+  ],
+  [
+   "l",
+   "i1",
+   "intermediate"
+  ],
+  [
+   "i1",
+   "i2"
+  ],
+  [
+   "i2",
+   "i3"
+  ],
+  [
+   "i3",
+   "i1",
+   "no, next"
+  ],
+  [
+   "i3",
+   "i4",
+   "yes"
+  ]
+ ],
+ "budget": "faithful",
+ "eyebrow": "",
+ "motion": "none",
+ "watermark": false
+}
